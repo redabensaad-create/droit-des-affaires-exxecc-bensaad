@@ -198,6 +198,34 @@ footer h4{color:#fff;font-size:18px}footer a{color:#f2c766}
 .kbd{display:inline-block;background:#14213d;color:#fff;border-radius:6px;padding:0 6px;font-size:12px}
 @media print{header.top,footer,.tabs,.toTop,.noprint,.banner{display:none!important}body{background:#fff}.doc{box-shadow:none;border:0;padding:0}}
 </style>
+<style>
+.xq{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px clamp(14px,3vw,28px);margin:18px 0;box-shadow:var(--sh)}
+.xqh{display:flex;gap:14px;align-items:flex-start;font-size:16.5px}.xqh .xn{flex:none;background:var(--ink);color:#fff;font-weight:800;border-radius:12px;padding:8px 11px;font-size:15px}
+.xmeta{font-size:12.5px;color:var(--mut);margin-bottom:4px}
+.xctx{margin:14px 0}.xctx summary{cursor:pointer;font-weight:700;color:var(--blue);padding:6px 0}.xctx .doc{padding:18px 22px;margin:8px 0 10px;font-size:14.5px;background:#fffdf7;box-shadow:none}
+.xta{width:100%;min-height:190px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;line-height:1.55;margin-top:12px;resize:vertical;background:#fcfcfd}.xta.sm{min-height:110px}.xta:focus{outline:none;border-color:var(--gold);background:#fff}
+.xhid{display:none}.xhid.show{display:block;animation:fade .3s}
+.xstep{border:1px dashed #d6cfbf;border-radius:14px;padding:14px 16px;margin:14px 0;background:#fdfcf9}.xsh{font-weight:800;font-size:16px;display:flex;gap:10px;align-items:center}.xsh span{background:var(--gold);color:#fff;border-radius:99px;width:26px;height:26px;display:inline-grid;place-items:center;font-size:13px}
+.xdo{font-size:14px;color:var(--ink2);margin:8px 0 0}
+.xann{border-left:5px solid var(--gold);background:#fff;border-radius:10px;padding:10px 16px;margin-top:10px}
+.xann mark::after,.xcor mark::after{content:" ✚";font-size:.72em;color:#b45309;font-weight:800}
+.xnote2{background:#fef3c7;border-radius:10px;padding:8px 12px;font-size:13.5px;margin-top:8px}
+.xcor{border:2px solid #bbf7d0;background:#f6fef9;border-radius:14px;padding:6px 18px;margin-top:12px}
+.xres{border:2px solid var(--gold2);background:#fffbf0;border-radius:16px;padding:16px 20px;margin-top:14px}.xres h4{margin:16px 0 6px}
+.xnote{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.xnote>div{min-width:170px}.xbig{font-family:Fraunces,serif;font-size:46px;font-weight:800;line-height:1}
+.xbar{height:8px;background:#eee;border-radius:9px;overflow:hidden;margin-top:6px}.xbar i{display:block;height:100%}
+.xl{margin:4px 0;padding-left:0;list-style:none}.xl li{padding:6px 10px;border-radius:9px;margin:4px 0;font-size:14.5px;display:flex;justify-content:space-between;gap:10px}.xl.ok li{background:#f0fdf4}.xl.ko li{background:#fff1f2}
+.xpt{flex:none;font-weight:800;font-size:13px;color:var(--ink2);white-space:nowrap}
+.xmeth{display:flex;flex-wrap:wrap;gap:6px}.xmeth span{font-size:13px;padding:5px 10px;border-radius:99px;background:#fee2e2;color:#991b1b;font-weight:600}.xmeth span.on{background:#dcfce7;color:#166534}
+.xdisc{margin-top:14px;font-size:12.5px}
+.xprog{height:8px;background:#ece7db;border-radius:9px;overflow:hidden}.xprog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#e9b949)}
+.xdots{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.xdots a{font-size:12.5px;font-weight:700;text-decoration:none;padding:4px 9px;border-radius:9px;background:#fff;border:1px solid var(--line);color:var(--ink2)}.xdots a.on{background:var(--ink);color:#fff;border-color:var(--ink)}.xdots a.g{border-color:#16a34a;box-shadow:inset 0 -3px 0 #16a34a}.xdots a.o{border-color:#d97706;box-shadow:inset 0 -3px 0 #d97706}
+.xnav{justify-content:space-between}
+dialog#xmodal{border:0;border-radius:18px;padding:0;width:min(900px,94vw);max-height:88vh;box-shadow:0 20px 60px rgba(0,0,0,.35)}dialog#xmodal::backdrop{background:rgba(20,33,61,.55)}
+.xmtop{position:sticky;top:0;background:var(--ink);color:#fff;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;z-index:2}.xmbody{padding:22px clamp(14px,3vw,36px);font-size:15px}
+@media(max-width:640px){.xqh{font-size:15px}.xbig{font-size:38px}.xl li{flex-direction:column;gap:2px}}
+@media print{.xta{min-height:0;border:0}.xhid{display:none!important}}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -337,17 +365,409 @@ function vMethode(){return banner('notebook','Méthode','🧭 La méthode du cas
 <h2 class="h2 mt">🏆 Les conseils pour le jour J</h2><div class="grid g2">${P.methodeConseils.map(c=>`<div class="astuce">${md(c)}</div>`).join('')}</div>
 <div class="row mt"><a class="btn dark" href="#/sujets">📝 M'entraîner sur un sujet officiel →</a></div></div>`}
 
+/* ================= BARÈMES INDICATIFS DES SUJETS (évaluation automatique) =================
+ Chaque question : q = libellé officiel, f = fragment pour retrouver l'énoncé, p = points (barème indicatif estimé),
+ m = 1 si méthodologie du cas pratique exigée, c = critères [ce qu'il faut faire, poids, [groupes d'expressions]],
+ x = pièges [expression, message, pénalité (part des points)]. Les expressions portent sur le texte normalisé
+ (minuscules, sans accents, articles écrits « l227-6 », nombres sans espace : « 375000 »). */
+const EXO={
+2024:{dos:[[16,"Dossier 1 – Conseiller la SAS quant aux pouvoirs de son président"],[13,"Dossier 2 – Accompagner le changement de présidence"],[11,"Dossier 3 – Guider la transformation de la SAS RORR en SCA"]],total:40,qs:[
+{id:"1.1",d:0,p:4,m:1,f:"engagee par le contrat de travail",q:"Déterminer si la SAS est engagée par le contrat de travail signé par Julien Marchand pour l'embauche d'un secrétaire.",c:[
+["Qualifie Julien : président de la SAS, son représentant légal",.5,["president"]],
+["Cite l'article L. 227-6 du Code de commerce",1.5,["l227-6"]],
+["Énonce que le président a les pouvoirs les plus étendus pour agir en toute circonstance au nom de la société",1.5,["plus etendus|toute circonstance"]],
+["Précise que la SAS est engagée même par les actes hors objet social, sauf si le tiers savait (mauvaise foi)",1,["objet social"],["tiers"]],
+["Rappelle que les clauses statutaires limitant les pouvoirs du président sont inopposables aux tiers",1.5,["inopposable|pas opposable|opposable"],["clause|statut"]],
+["Qualifie l'embauche d'acte de gestion courante",.5,["gestion courante|acte de gestion|acte courant"]],
+["Distingue le plan interne : les associés peuvent seulement mettre en jeu sa responsabilité ou le révoquer",.75,["revoc|responsabilite|interne"]],
+["Conclus clairement : la SAS est engagée par le contrat de travail",1.5,["(sas|societe) (rorr )?(est|sera|reste|se trouve) (bien |donc |valablement )?engagee|engage (bien |valablement )?la (sas|societe)"]]],
+x:[["(sas|societe) (rorr )?(n est pas|ne sera pas|ne serait pas|n est donc pas) engagee","Ta conclusion est inexacte : la SAS est engagée, car les limites statutaires sont inopposables aux tiers et l'embauche entre dans l'objet social.",.2]]},
+{id:"1.2",d:0,p:4,m:1,f:"doit respecter une procedure",q:"Vérifier si Julien doit respecter une procédure et si c'est le cas, la détailler.",c:[
+["Qualifie l'opération de convention réglementée (convention entre la SAS et son président)",1.5,["convention(s)? reglementee"]],
+["Cite l'article L. 227-10 du Code de commerce",1.5,["l227-10"]],
+["Précise que la convention peut être directe ou par personne interposée (Marie est son épouse)",.5,["interpos|indirect|epouse|conjoint"]],
+["Explique le rapport sur les conventions présenté aux associés (par le président ou le CAC)",1.5,["rapport"]],
+["Indique que les associés statuent sur ce rapport (contrôle a posteriori)",1,["associes (statuent|approuvent|se prononcent|votent|decident)|approbation (par )?des associes|decision (collective )?des associes|a posteriori"]],
+["Écarte l'exception des conventions courantes conclues à des conditions normales (remise de 50 %)",1,["courante"],["normale|50 ?%"]],
+["Donne la sanction propre à la SAS : la convention reste valable mais le président en supporte les conséquences dommageables",1.5,["consequences? (dommageables|prejudiciables)|supporter|responsabilite (personnelle )?du president"]],
+["Conclus : Julien devait respecter la procédure des conventions réglementées",.5,["(devait|doit|aurait du) (respecter|suivre|soumettre|appliquer)"]]],
+x:[["conseil d administration|l225-38|autorisation prealable","Piège : la procédure de la SA (autorisation préalable du conseil, art. L. 225-38) ne s'applique pas à la SAS. En SAS, le contrôle se fait a posteriori par les associés.",.15]]},
+{id:"1.3",d:0,p:4,m:1,f:"constitutifs d un abs",q:"Repérer si les faits sont constitutifs d'un ABS (abus de biens sociaux).",c:[
+["Cite l'élément légal : art. L. 242-6, 3° C. com., applicable au président de SAS par l'art. L. 244-1",1.5,["l242-6"],["l244-1"]],
+["Structure ta réponse selon les trois éléments de l'infraction (légal, matériel, moral)",.75,["element legal"],["element materiel"],["element moral"]],
+["Démontre l'élément matériel : usage des biens ou du crédit de la société contraire à l'intérêt social",1.5,["usage|utilis|fait des biens"],["interet social|contraire a l interet"]],
+["Montre l'usage à des fins personnelles (remise de 50 % et pose gratuite à son domicile)",1,["fins? personnel|interet personnel|profit personnel|a titre personnel|son domicile|des fins"]],
+["Démontre l'élément moral : la mauvaise foi (il savait que l'acte était contraire à l'intérêt social)",1.5,["mauvaise foi|intention|sciemment|en connaissance"]],
+["Donne la sanction : 5 ans d'emprisonnement et 375 000 € d'amende",1,["5 ans|cinq ans"],["375000"]],
+["Envisage la complicité ou le recel de Marie",.5,["complic|recel"]],
+["Conclus : les éléments de l'ABS sont réunis",.75,["(constitu|caracteris|reuni|retenu).{0,60}(abs|abus de biens)|(abs|abus de biens sociaux).{0,40}(constitue|caracterise|est retenu|reuni)"]]],
+x:[["approbation.{0,60}(efface|exonere|supprime)","Attention : l'approbation par les associés n'efface jamais l'infraction pénale d'ABS.",.1]]},
+{id:"1.4",d:0,p:4,m:1,f:"apprecier si cette crainte",q:"Apprécier si la crainte des associés de supporter personnellement les dettes est fondée.",c:[
+["Exploite le document 2 : les actions n'ont été libérées que de moitié",1.25,["liber"]],
+["Cite l'article L. 227-1 du Code de commerce",1,["l227-1(?!\\d)"]],
+["Énonce que les associés ne supportent les pertes qu'à concurrence de leurs apports",2,["(concurrence|hauteur|limite|limitee) (a |aux |de |des )?(leurs? )?apports?|responsabilite (est )?limitee"]],
+["Rappelle que le solde doit être libéré dans un délai de 5 ans",1.25,["5 ans|cinq ans"]],
+["Chiffre le risque : 6 250 € restant à verser par associé",1,["6250"]],
+["Nuance : le patrimoine personnel n'est exposé qu'en cas de caution ou de faute",.5,["caution|faute"]],
+["Conclus de façon nuancée : crainte infondée, sauf dans la limite de la fraction non libérée",1,["infonde|pas fondee|non fondee|n est pas fondee|partiellement fondee|fondee (que|seulement|dans la limite)"]]],
+x:[]},
+{id:"2.1",d:1,p:5,m:1,f:"julien pouvait etre revoque",q:"Indiquer si Julien pouvait être révoqué dans ces conditions.",c:[
+["Relève le fait décisif : Julien n'a pas été prévenu que sa révocation était envisagée",.75,["(pas|jamais) (ete )?(prevenu|informe|averti|convoque)|sans (avoir ete )?(prevenu|informe|etre prevenu)"]],
+["Pose la règle : les statuts fixent librement les conditions de révocation du président de SAS (art. L. 227-5)",1.25,["statuts? (fixent|determinent|prevoient|organisent)|librement|liberte statutaire|l227-5"]],
+["Applique l'article 15 des statuts : révocation à tout moment et sans motif, à la majorité prévue",1,["sans motif|ad nutum|a tout moment"]],
+["Exploite l'arrêt de la Cour de cassation du 11 octobre 2023 (document 1)",1.5,["11 octobre 2023|2023|document 1"]],
+["Énonce le principe du contradictoire : le président doit être mis en mesure de présenter ses observations",1.5,["contradictoire|observations|s expliquer|se defendre|defense"]],
+["Tire la conséquence : révocation abusive ouvrant droit à des dommages-intérêts, sans réintégration",1.5,["abusi"],["dommages?.?interets|indemni|reparation"]],
+["Conclus : révocation possible et définitive, mais abusive",1,["(valable|possible|pouvait|acquise|definitive).{0,120}abusi|abusi.{0,120}(valable|acquise|reintegr|definitive)"]]],
+x:[["juste motif","Rappel : le juste motif n'est pas exigé ici (les statuts prévoient une révocation sans motif). Ne le confonds pas avec le contradictoire, toujours exigé.",0]]},
+{id:"2.2",d:1,p:5,m:1,f:"conditions de cette augmentation",q:"Indiquer les conditions de cette augmentation de capital au sein de la SAS.",c:[
+["Indique que l'augmentation relève d'une décision collective des associés (art. L. 227-9)",1,["decision collective|associes (decident|statuent)|collectivite des associes|l227-9|assemblee"]],
+["Applique l'article 8 des statuts : décision prise à l'unanimité",1,["unanim"]],
+["Pose la condition clé : le capital doit être intégralement libéré avant toute émission d'actions en numéraire (L. 225-131), à peine de nullité",2,["integralement libere|liberation integrale|entierement libere|totalement libere|l225-131"]],
+["Traite le droit préférentiel de souscription : renonciation individuelle de chaque associé",1.5,["preferentiel|dps"],["renonc"]],
+["Précise la libération d'au moins un quart du nominal à la souscription",1,["quart|25 ?%"]],
+["Calcule : 50 actions nouvelles de 100 € pour Fatia",.5,["50 actions"]],
+["Mentionne dépôt des fonds, certificat du dépositaire, modification des statuts et publicité",.75,["depot|certificat|depositaire|publicite|modification des statuts|modifier les statuts"]]],
+x:[["suppression du (dps|droit preferentiel)","Attention : ici on ne supprime pas le DPS par une décision de l'assemblée (rapports exigés) ; chaque associé y renonce individuellement.",0]]},
+{id:"2.3",d:1,p:3,m:1,f:"fatia peut conclure",q:"Indiquer si Fatia peut conclure ce contrat de travail avec la société RORR.",c:[
+["Pose le principe : en SAS, aucun texte n'interdit le cumul mandat de président / contrat de travail (admis par la jurisprudence)",1,["cumul|aucun texte|pas interdit|admis|n interdit"]],
+["Exige un emploi effectif",1,["emploi effectif|effectif"]],
+["Exige des fonctions techniques distinctes du mandat",1,["technique|distinct"]],
+["Exige une rémunération distincte",.75,["remuneration"]],
+["Exige un lien de subordination et discute-le pour une présidente",1.5,["subordination"]],
+["Signale la procédure des conventions réglementées (art. L. 227-10)",.5,["reglementee|l227-10"]],
+["Conclus de façon nuancée : possible en droit, mais subordination incertaine (risque de contrat fictif)",.75,["incertain|difficile|risque|fictif|douteu|delicat"]]],
+x:[]},
+{id:"3.1",d:2,p:4,m:1,f:"conditions de transformation",q:"Préciser les conditions de transformation de la SAS RORR en SCA.",c:[
+["Définis la SCA (art. L. 226-1) : au moins un associé commandité et au moins trois commanditaires",2,["l226-1"],["commandites?\\b"],["trois|3 commanditaires|3 associes"]],
+["Relève que le projet « tous commanditaires » est impossible",1,["(tous|que des|uniquement des|seulement des) (associes )?commanditaires|sans (associe )?commandite|irregul|impossible"]],
+["Vérifie le capital minimum de 37 000 €",1,["37000"]],
+["Exige l'unanimité et l'accord des associés qui deviennent commandités",1.5,["unanim|accord|consent"]],
+["Exige un commissaire à la transformation attestant que les capitaux propres couvrent le capital",1.5,["commissaire a la transformation"],["capitaux propres"]],
+["Mentionne les formalités de publicité",.5,["publicit|formalit|rcs|greffe"]]],
+x:[["fatia (est|sera|devient) (la )?gerante donc commanditee","Piège : gérant et commandité sont deux qualités distinctes, même si elles sont souvent réunies.",0]]},
+{id:"3.2",d:2,p:3,m:1,f:"consequences de la transformation",q:"Analyser les conséquences de la transformation en SCA pour Fatia.",c:[
+["Explique sa responsabilité indéfinie et solidaire des dettes sociales en tant que commanditée",2,["indefini"],["solidair"]],
+["Indique qu'elle acquiert la qualité de commerçante",1,["commercant"]],
+["Montre que la gérante est très protégée : révocation selon les statuts ou par le tribunal pour cause légitime",1,["cause legitime|tribunal|revoc"]],
+["Signale l'accord nécessaire des commandités pour les décisions modifiant les statuts (droit de veto)",.5,["veto|accord des commandites|unanimite des commandites"]],
+["Propose une solution pour limiter son risque (gérante non commanditée, commandité personne morale)",.5,["sans etre commandit|non commandit|societe (de gestion|commandite)|holding|personne morale"]]],
+x:[]},
+{id:"3.3",d:2,p:2,m:0,f:"schematiser",q:"Schématiser la gouvernance de la SCA RORR en faisant apparaître les différents types d'associés, de dirigeants et leurs relations entre eux (méthodologie non exigée).",c:[
+["Fais apparaître les associés commandités",1,["commandites?\\b"]],
+["Fais apparaître les associés commanditaires",1,["commanditaires?"]],
+["Place la gérance (Fatia gérante), nommée par les commandités ou les statuts",1,["gerant|gerance"]],
+["Fais apparaître le conseil de surveillance (au moins 3 commanditaires) qui contrôle la gestion",1.5,["conseil de surveillance"]],
+["Fais apparaître l'assemblée générale des commanditaires",.5,["assemblee"]],
+["Fais apparaître le commissaire aux comptes",.5,["commissaire aux comptes|cac"]],
+["Indique les relations par des flèches légendées (nomme, contrôle, révoque…)",.5,["nomm|control|surveill|revoq|->|→"]]],
+x:[]},
+{id:"3.4",d:2,p:2,m:0,f:"avantages et les inconvenients",q:"Au regard du document 3 et de vos connaissances, énoncer les avantages et les inconvénients de ce choix de transformation en SCA (méthodologie non exigée).",c:[
+["Avantage : protection contre les prises de contrôle et stabilité du pouvoir des commandités",1.5,["prise de controle|opa|protection|proteg|stabilit|verrou|anti"]],
+["Avantage : ouverture du capital aux investisseurs sans perte du pouvoir",1,["investisseur|ouvr|lever des fonds|capitaux exterieurs"]],
+["Inconvénient : responsabilité indéfinie et solidaire du commandité",1.5,["indefini|illimit"]],
+["Inconvénient : lourdeur et coût (conseil de surveillance, CAC, capital de 37 000 €)",1,["lourd|cout|complex|formalis|37000"]],
+["Conclus : forme disproportionnée pour une PME, alternatives en SAS (agrément, inaliénabilité)",1,["disproportion|inadapt|agrement|inalienabilite|rester en sas"]]],
+x:[]}]},
+
+2025:{dos:[[11.5,"Dossier 1 – L'évolution de la gouvernance au sein de la SA"],[5.5,"Dossier 2 – Le rapprochement entre la SA et la SARL LBPP"],[3,"Dossier 3 – Le lancement du GIE PACKFLOR"]],total:20,qs:[
+{id:"1.1",d:0,p:2.5,m:1,f:"presenter au directeur general les modalites",q:"Présenter au directeur général les modalités de la modification des statuts de la SA.",c:[
+["Cite l'article 1835 du Code civil : les statuts peuvent préciser une raison d'être",1.5,["1835"],["raison d etre"]],
+["Pose la compétence exclusive de l'AGE pour modifier les statuts (art. L. 225-96)",2,["extraordinaire|\\bage\\b"],["l225-96"]],
+["Donne le quorum : un quart des actions sur 1re convocation, un cinquième sur 2e",1,["quart|1/4"],["cinquieme|1/5"]],
+["Donne la majorité : deux tiers des voix exprimées",1.5,["deux tiers|2/3"],["exprimee"]],
+["Décris la préparation par le conseil : convocation, rapport, projet de résolution",.5,["convoc|rapport|resolution|ordre du jour"]],
+["Termine par la mise à jour des statuts et les formalités de publicité",.5,["publicit|formalit|greffe|mise a jour"]]],
+x:[["conseil d administration (peut|va|doit) (modifier|decider)","Piège : le conseil d'administration ne peut pas modifier lui-même les statuts pour y insérer une raison d'être ; c'est la compétence de l'AGE.",.15],["presents ou representes","Attention : depuis 2019, la majorité se calcule sur les voix exprimées, et non plus sur les voix des présents ou représentés.",.05]]},
+{id:"1.2",d:0,p:1.5,m:1,f:"recours au commissaire aux comptes est obligatoire",q:"Indiquer si le recours au commissaire aux comptes est obligatoire pour la SA VARFLORIS.",c:[
+["Cite le texte : art. L. 225-218 / D. 221-5 C. com.",1,["d221-5|l225-218|l823-2-2"]],
+["Donne les seuils actuels : 5 M€ de bilan, 10 M€ de CA HT, 50 salariés",2,["\\b5 ?(m€|meur|m eur|millions?)|5000000"],["\\b10 ?(m€|meur|m eur|millions?)|10000000"],["50 salaries"]],
+["Précise la règle : dépassement de deux des trois seuils à la clôture d'un exercice",1,["deux (des|sur) (trois|3)|2 (des|sur) 3"]],
+["Applique avec les chiffres de VARFLORIS : les seuils sont dépassés",1,["depass"]],
+["Conclus : CAC obligatoire, mandat de six exercices",1,["obligatoire"]]],
+x:[["(?<![\\d,.])(4|8) ?(m€|meur|millions?)|4000000|8000000","Piège : tu cites les anciens seuils (4 M€ / 8 M€). Ils ont été relevés en 2024 à 5 M€ et 10 M€.",.1],["(toujours|obligatoirement) un (cac|commissaire)","Attention : une SA n'a plus toujours un CAC depuis 2019 ; il faut vérifier les seuils.",.1]]},
+{id:"1.3",d:0,p:2.5,m:1,f:"bien-fonde de l interpellation",q:"Justifier le bien-fondé de l'interpellation de monsieur Villerose par les actionnaires.",c:[
+["Cite l'article L. 225-18-1 C. com.",1,["l225-18-1"]],
+["Vérifie le champ : 3e exercice consécutif, au moins 250 salariés et CA ou bilan d'au moins 50 M€",1.5,["250"],["\\b50 ?(m€|meur|m eur|millions?)|50000000"],["consecuti|troisieme|3e"]],
+["Énonce la règle : au moins 40 % d'administrateurs de chaque sexe",1,["40 ?%"]],
+["Applique l'exception des conseils de 8 membres au plus : écart maximal de deux",1.5,["ecart"],["deux|\\b2\\b|huit|\\b8\\b"]],
+["Fais le décompte : 4 hommes, 1 femme, écart de 3",1,["homme"],["femme"]],
+["Donne la sanction : nullité des nominations irrégulières",.75,["nul"]],
+["Conclus : interpellation fondée ; nommer deux femmes régularise (4 H / 3 F)",.75,["fonde|justifie|irregul"]]],
+x:[]},
+{id:"1.4",d:0,p:1.5,m:1,f:"conditions d age",q:"Vérifier que Jocelyne Lucas remplit les conditions d'âge pour devenir membre du conseil d'administration de la SA.",c:[
+["Cite l'article L. 225-19 C. com.",1,["l225-19"]],
+["Vérifie d'abord les statuts, puis la règle supplétive : pas plus d'un tiers d'administrateurs de plus de 70 ans",2,["70 ans"],["tiers|1/3"]],
+["Fais le calcul sur le conseil après nomination",1,["apres (la )?nomination|en fonction|sur (7|sept)|\\b(1|un|2|deux) (administrateurs?|membres?)"]],
+["Conclus : la condition d'âge est remplie",1,["rempli|respect|peut (etre nommee|devenir|integrer)"]]],
+x:[]},
+{id:"1.5",d:0,p:2,m:1,f:"leo villerose peut devenir salarie",q:"Analyser si Léo Villerose peut devenir salarié de la SA.",c:[
+["Qualifie Léo : administrateur de la SA",.5,["administrateur"]],
+["Cite l'article L. 225-21-1 : un administrateur ne peut devenir salarié que dans une PME",1.5,["l225-21-1"],["pme"]],
+["Donne les seuils PME : moins de 250 salariés et CA ≤ 50 M€ ou bilan ≤ 43 M€",1.5,["250"],["43"]],
+["Exploite le document 4 : VARFLORIS dépasse les seuils (254 salariés, 59,8 M€)",1,["254|59"]],
+["Propose la solution : démissionner de son mandat avant d'être embauché (art. L. 225-22)",1,["demission|l225-22"]],
+["Rappelle les conditions du contrat : emploi effectif, subordination",.5,["emploi effectif|subordination"]],
+["Conclus : impossible tant qu'il reste administrateur",1,["ne peut pas|impossible|interdit"]]],
+x:[]},
+{id:"1.6",d:0,p:1.5,m:1,f:"caution du pret personnel",q:"Vérifier si la SA peut se porter caution du prêt personnel de Léo.",c:[
+["Cite l'article L. 225-43 C. com.",1.5,["l225-43"]],
+["Énonce l'interdiction faite aux administrateurs personnes physiques de se faire cautionner par la société",1.5,["interdi|prohib"],["caution"]],
+["Étends aux DG, conjoints, ascendants, descendants et personnes interposées",.5,["conjoint|ascendant|descendant|interpos|directeur general"]],
+["Donne la sanction : nullité du contrat",1,["nul"]],
+["Conclus : la SA ne peut pas se porter caution ; propose d'autres garanties",1,["ne peut pas|impossible|interdit"]]],
+x:[]},
+{id:"2.1",d:1,p:1.5,m:1,f:"gerante etait competente",q:"Vérifier si la gérante était compétente pour déplacer le siège social de la SARL LBPP.",c:[
+["Cite l'article L. 223-18, al. 8 C. com.",1.5,["l223-18"]],
+["Énonce que le gérant peut déplacer le siège sur le territoire français",1,["gerant"],["territoire|en france|francais"]],
+["Pose la condition : ratification par les associés représentant plus de la moitié des parts",1.5,["ratifi"],["moitie|majorite"]],
+["Mentionne la modification des statuts et la publicité",.5,["statuts|publicit"]],
+["Conclus : oui, sous réserve de ratification",1,["competente|pouvait|oui"]]],
+x:[]},
+{id:"2.2",d:1,p:2.5,m:1,f:"decrire la procedure a suivre",q:"Décrire la procédure à suivre compte tenu de la situation comptable de la SARL LBPP au 31 décembre 2024.",c:[
+["Cite l'article L. 223-42 C. com.",1.5,["l223-42"]],
+["Constate que les capitaux propres (20 000 €) sont inférieurs à la moitié du capital social",1.5,["capitaux propres"],["moitie"]],
+["Explique la consultation des associés dans les 4 mois de l'approbation des comptes sur la dissolution anticipée",1.5,["4 mois|quatre mois"],["dissolution"]],
+["Donne la date limite : 15 août 2025",.75,["15 aout"]],
+["Mentionne la publicité de la décision",.5,["publi|greffe|rcs|annonces legales"]],
+["Si la société continue : reconstituer les capitaux propres ou réduire le capital avant la clôture du 2e exercice suivant (31/12/2027)",1.5,["reconstitu|redui"],["2027|deuxieme exercice|second exercice|2e exercice"]],
+["Donne la sanction : dissolution judiciaire à la demande de tout intéressé",.5,["tout interesse|dissolution judiciaire|en justice"]]],
+x:[["total (du )?bilan","Attention : on compare les capitaux propres au capital social, pas au total du bilan.",0]]},
+{id:"2.3",d:1,p:1.5,m:1,f:"caracteriser l infraction",q:"Caractériser l'infraction que commettrait madame Reynaud.",c:[
+["Qualifie l'infraction : présentation de comptes annuels infidèles",1,["comptes (annuels )?infideles|presentation de comptes|faux bilan"]],
+["Cite l'article L. 241-3, 3° C. com.",1.5,["l241-3"]],
+["Démontre l'élément matériel : comptes ne donnant pas une image fidèle (minoration des provisions)",1.5,["image fidele|infidele|inexact|minor"]],
+["Démontre l'élément moral : volonté de dissimuler la véritable situation",1,["dissimul|mauvaise foi|intention"]],
+["Donne la sanction : 5 ans d'emprisonnement et 375 000 € d'amende",1,["5 ans|cinq ans"],["375000"]],
+["Envisage la distribution de dividendes fictifs",.5,["dividendes fictifs"]]],
+x:[]},
+{id:"3.1",d:2,p:1.5,m:1,f:"justifier que le gie",q:"Justifier que le GIE est une forme juridique adaptée à leur projet.",c:[
+["Cite l'article L. 251-1 C. com.",1.5,["l251-1"]],
+["Indique qu'il réunit deux ou plusieurs personnes physiques ou morales",.5,["deux ou plusieurs|personnes morales"]],
+["Énonce son but : faciliter ou développer l'activité économique des membres, pas de bénéfices pour lui-même",1.5,["faciliter|developper"],["benefices? pour (lui|lui-meme)|pas de (realiser des )?benefices|lucratif|pas pour but"]],
+["Souligne le caractère auxiliaire de l'activité",.75,["auxiliaire|prolongement"]],
+["Relève qu'il peut être constitué sans capital (les sociétés ne veulent pas d'apport)",1.5,["sans capital"]],
+["Mentionne la personnalité morale (immatriculation au RCS)",.5,["personnalite morale|immatricul"]],
+["Signale la responsabilité indéfinie et solidaire des membres",1,["indefini|solidair"]],
+["Conclus : le GIE est adapté",.5,["adapte"]]],
+x:[]},
+{id:"3.2",d:2,p:1.5,m:1,f:"envisager ce que les societes",q:"Envisager ce que les sociétés membres du GIE peuvent faire de ces bénéfices.",c:[
+["Rappelle que les bénéfices ne sont pas interdits et se répartissent selon le contrat constitutif",1.5,["repart|distribu|partag"],["contrat|statuts"]],
+["Cite Cass. com. 19 janvier 2016",1.5,["2016"]],
+["Envisage la mise en réserve pour les besoins de l'objet du GIE",1,["reserve"]],
+["Signale l'imposition au niveau de chaque membre",.5,["impos|fiscal|transparen"]],
+["Conseille une clause sur le sort des réserves en cas de retrait d'un membre",.75,["retrait|exclu|clause"]]],
+x:[]}]},
+
+2026:{dos:[[10,"Dossier 1 – Conseiller le dirigeant d'une SA sur le fonctionnement des organes sociaux"],[5,"Dossier 2 – Conseiller des entrepreneurs sur les spécificités de la SNC"],[5,"Dossier 3 – Accompagner une entreprise en difficulté"]],total:20,qs:[
+{id:"1.1",d:0,p:2,m:1,f:"reste seule membre du directoire",q:"Vérifier s'il est possible qu'Anouchka Chapuis reste seule membre du directoire.",c:[
+["Cite l'article L. 225-58 C. com.",1.5,["l225-58"]],
+["Rappelle que le directoire compte 5 membres au plus",.5,["5 membres|cinq membres"]],
+["Énonce l'exception : directeur général unique seulement si le capital est inférieur à 150 000 €",2,["150000"]],
+["Applique : capital de la SA COURCH de 400 000 €",1,["400000"]],
+["Propose la solution : le conseil de surveillance nomme un second membre",1,["conseil de surveillance"],["nomm|designe"]],
+["Conclus : non, elle ne peut pas rester seule",1,["ne peut pas|impossible|\\bnon\\b"]]],
+x:[]},
+{id:"1.2",d:0,p:2,m:1,f:"a les pouvoirs d engager",q:"Indiquer si Loïc Papin a les pouvoirs d'engager la SA COURCH au titre du contrat de collaboration avec Cyrielle Elignac.",c:[
+["Qualifie Loïc : président du conseil de surveillance",.75,["president du conseil de surveillance"]],
+["Énonce que le directoire a les pouvoirs les plus étendus (art. L. 225-64)",1.5,["l225-64"],["directoire"]],
+["Précise que la société est représentée par le président du directoire (ou le DG désigné)",1,["president du directoire|directeur general|directeurs generaux"]],
+["Énonce que le conseil de surveillance exerce le contrôle permanent de la gestion, sans gérer (art. L. 225-68)",1.5,["l225-68|controle permanent"]],
+["Envisage le mandat apparent ou la ratification par le directoire",.75,["apparent|croyance legitime|ratifi"]],
+["Conclus : non, il n'a pas le pouvoir d'engager la SA",1,["n a pas (le )?pouvoir|ne peut pas engager|pas le pouvoir|inopposable|n engage pas|pas les pouvoirs"]]],
+x:[]},
+{id:"1.3",d:0,p:2.5,m:1,f:"abus de confiance sont des infractions",q:"Vérifier si l'abus de biens sociaux ou l'abus de confiance sont des infractions qui peuvent être retenues à l'encontre d'Oscar Lascar.",c:[
+["Cite les textes de l'ABS : art. L. 242-6, 3° / L. 242-30 C. com.",1,["l242-6|l242-30"]],
+["Écarte l'ABS : il ne vise que les dirigeants de droit ou de fait, pas un simple salarié",2,["dirigeant"],["salarie"]],
+["Cite l'abus de confiance : art. 314-1 du Code pénal",1.5,["314-1"]],
+["Démontre l'élément matériel : détournement d'un bien remis à charge de le rendre ou d'en faire un usage déterminé",1.5,["detourn"],["remis|confi|cle"]],
+["Démontre l'élément moral : l'intention",.5,["intention|mauvaise foi|element moral|conscien|volontaire"]],
+["Donne la sanction : 5 ans d'emprisonnement et 375 000 € d'amende",1,["5 ans|cinq ans"],["375000"]],
+["Conclus : ABS exclu, abus de confiance retenu",1,["abus de confiance.{0,40}(retenu|caracteris|constitu|reuni)|(retenir|retenu).{0,30}abus de confiance"]]],
+x:[]},
+{id:"1.4",d:0,p:1.5,m:1,f:"peut devenir salariee",q:"Vérifier qu'Émilie Paris peut devenir salariée de la SA COURCH.",c:[
+["Qualifie Émilie : membre du conseil de surveillance",.5,["membre du conseil de surveillance"]],
+["Cite l'article L. 225-85 : cumul possible dans la limite d'un tiers des membres en fonction",2,["l225-85"],["tiers"]],
+["Précise que le contrat n'a pas à être antérieur à la nomination",.5,["anterieur"]],
+["Vérifie les 4 conditions : emploi effectif, fonctions techniques distinctes, rémunération distincte, subordination",2,["effectif"],["technique|distinct"],["remuneration"],["subordination"]],
+["Conclus : oui, sous conditions",1,["peut devenir|possible|\\boui\\b"]]],
+x:[]},
+{id:"1.5",d:0,p:2,m:1,f:"procedure specifique",q:"Expliquer la procédure spécifique qui a dû être respectée pour conclure ce contrat de travail.",c:[
+["Qualifie le contrat de convention réglementée (art. L. 225-86)",1.5,["l225-86"],["reglementee|convention"]],
+["Exige l'autorisation préalable et motivée du conseil de surveillance",2,["autorisation prealable"],["conseil de surveillance"]],
+["Précise qu'Émilie ne prend pas part au vote",1,["(ne|pas) (prend|prendre|participe|vote)|ne peut pas voter|pas part au vote|sans (prendre part|voter)"]],
+["Décris le rapport spécial (du président du conseil de surveillance, faute de CAC) et l'approbation par l'AGO",1.5,["rapport"],["ago|assemblee generale ordinaire|approb"]],
+["Donne la sanction : nullité possible en cas de conséquences dommageables",.5,["nul"]]],
+x:[["directoire (autorise|doit autoriser|donne son autorisation)","Piège : dans la SA dualiste, l'autorisation préalable relève du conseil de surveillance, pas du directoire.",.15]]},
+{id:"2.1",d:1,p:2,m:0,f:"erreurs commises par leonie",q:"Expliquer les erreurs commises par Léonie Dubois dans sa note, en indiquant les règles exactes à mobiliser (méthodologie non exigée).",c:[
+["Erreur n° 1 : la SNC suppose au moins deux associés",1.5,["deux associes|2 associes|au moins deux|pluripersonnelle|unipersonnelle"]],
+["Erreur n° 2 : la responsabilité des associés est indéfinie et solidaire (et non conjointe)",1.5,["indefini"],["solidair"]],
+["Erreur n° 3 : le gérant n'engage la société que pour les actes entrant dans l'objet social (art. L. 221-5)",1.5,["objet social"]],
+["Complète : la cession des parts exige le consentement unanime des associés (art. L. 221-13)",1,["unanim"]],
+["Pour chaque erreur, oppose la règle exacte avec son article (art. L. 221-1 et s.)",.5,["l221-"]]],
+x:[]},
+{id:"2.2",d:1,p:2,m:1,f:"demontrer que la revocation",q:"Démontrer que la révocation de Louis Py par Anouchka Chapuis est impossible et proposer une solution alternative.",c:[
+["Énonce la règle : le gérant associé statutaire n'est révocable qu'à l'unanimité des autres associés (art. L. 221-12)",2,["l221-12"],["unanim"]],
+["Exploite CA Paris, 12 septembre 1995 : révocation exclue quand il n'y a que deux associés",1.5,["1995|deux associes|2 associes|deux personnes"]],
+["Propose la révocation judiciaire pour cause légitime (CA Paris, 6 août 2019)",2,["cause legitime|judiciaire|en justice|tribunal"],["2019|cause legitime"]],
+["Précise la cause légitime : une gestion qui compromet l'intérêt social ou le fonctionnement de la société",.75,["interet social|compromet"]],
+["Envisage une sortie négociée (démission, rachat des parts)",.5,["rachat|negoci|cession|demission"]]],
+x:[]},
+{id:"2.3",d:1,p:1,m:1,f:"issue previsible",q:"Indiquer l'issue prévisible concernant l'existence de la SNC en cas d'impossibilité de la révocation.",c:[
+["Cite l'article 1844-7, 5° du Code civil",1.5,["1844-7"]],
+["Énonce la dissolution anticipée prononcée par le tribunal pour justes motifs, à la demande d'un associé",1.5,["dissolution"],["justes? motifs?|tribunal|judiciaire"]],
+["Caractérise la mésentente entre associés paralysant le fonctionnement de la société",1.5,["mesentente"],["paralys|fonctionnement"]],
+["Envisage la liquidation qui suit, ou la sortie négociée",.5,["liquidation|rachat|negoci"]]],
+x:[]},
+{id:"3.1",d:2,p:2,m:1,f:"conditions d ouverture d une procedure",q:"Vérifier si les conditions d'ouverture d'une procédure de redressement judiciaire sont remplies.",c:[
+["Vérifie le champ : personne morale de droit privé (art. L. 631-2)",1,["personne morale de droit prive|l631-2"]],
+["Définis la cessation des paiements : impossibilité de faire face au passif exigible avec l'actif disponible (art. L. 631-1)",2,["cessation des paiements"],["passif exigible"],["actif disponible"]],
+["Ajoute que le redressement ne doit pas être manifestement impossible",1,["manifestement impossible"]],
+["Rappelle la demande dans les 45 jours de la cessation des paiements",1,["45 jours"]],
+["Applique : plus d'actif disponible, créanciers impayés malgré les relances",.75,["impaye|plus (aucun|d) actif|tresorerie|relance"]],
+["Conclus : les conditions sont remplies",.75,["remplies|reunies"]]],
+x:[]},
+{id:"3.2",d:2,p:1,m:0,f:"role de maitre jonquet",q:"À la lecture de l'annonce parue au BODACC (document 5), expliquer à Léonie Dubois le rôle de Maître Jonquet (méthodologie non exigée).",c:[
+["Identifie sa fonction : mandataire judiciaire (art. L. 812-1)",2,["mandataire judiciaire"]],
+["Explique qu'il représente les créanciers et a seul qualité pour agir dans leur intérêt collectif",1.5,["represent|interet collectif"],["creancier"]],
+["Précise qu'il reçoit les déclarations de créances dans les deux mois de la publication au BODACC",1.5,["declar"],["deux mois|2 mois|bodacc"]],
+["Distingue-le de l'administrateur judiciaire : il ne gère pas l'entreprise",.75,["ne gere pas|administrateur judiciaire|pas la gestion|ne dirige pas"]]],
+x:[]},
+{id:"3.3",d:2,p:2,m:1,f:"effets de l ouverture",q:"Expliquer à Léonie Dubois les effets de l'ouverture d'une procédure de redressement judiciaire sur le paiement de ces deux créances.",c:[
+["Pose le critère : la date de naissance (fait générateur) de la créance par rapport au jugement d'ouverture",1.5,["fait generateur|naissance|nee (avant|apres)|anterieure|posterieure"]],
+["Créance antérieure : interdiction de la payer (art. L. 622-7)",1.5,["l622-7|interdiction de payer|interdit de payer|ne peut pas etre payee"]],
+["Créance antérieure : arrêt des poursuites individuelles (art. L. 622-21)",1,["l622-21|arret des poursuites|suspension des poursuites"]],
+["Créance antérieure : déclaration au mandataire judiciaire dans les deux mois (art. L. 622-24)",1,["l622-24|declar"]],
+["Créance postérieure utile à la procédure : payée à l'échéance (art. L. 622-17)",1.5,["l622-17|echeance|privileg"]],
+["Applique aux deux créances chiffrées (1 587 € et 956 €)",.5,["1587"],["956"]]],
+x:[]}]}
+};
+
+/* ================= SUJETS : ENTRAÎNEMENT QUESTION PAR QUESTION, PAS À PAS, ÉVALUATION ================= */
+const XPARTS=[
+ {k:'faits',t:'Les faits',ic:'🔎',do:"Relève uniquement les faits juridiquement utiles et qualifie-les (« président de SAS », « associé », « tiers »…). Commence par « En l'espèce… ». Ne recopie pas l'énoncé.",an:"Les faits sont triés et déjà qualifiés juridiquement. Les termes surlignés ✚ sont ceux que le correcteur cherche dans ta copie."},
+ {k:'pb',t:'Le problème de droit',ic:'❓',do:"Formule une question juridique abstraite, sans nom propre, qui se termine par un point d'interrogation. Elle doit pouvoir recevoir une réponse par oui ou non.",an:"Aucun nom propre, une question fermée : la conclusion y répondra directement."},
+ {k:'regles',t:'Les règles de droit',ic:'📚',do:"Énonce le principe, ses conditions, ses exceptions et la sanction. Cite précisément les articles (ex. : art. L. 227-6 C. com.) et la jurisprudence utile. Pas encore de faits ici.",an:"Ordre attendu : principe → conditions → exceptions → sanction. Chaque article est cité avec son code. Chaque passage surligné ✚ rapporte des points."},
+ {k:'app',t:"L'application aux faits",ic:'⚖️',do:"Reprends chaque condition de la règle et vérifie-la dans les faits, une par une : « En l'espèce, la condition … est remplie car … ». Exploite les chiffres et les documents. Formule tes hypothèses si un fait manque.",an:"Chaque condition de la règle est reprise et confrontée aux faits ; les chiffres et les documents de l'énoncé sont exploités."},
+ {k:'concl',t:'La conclusion',ic:'🎯',do:"Réponds directement à la question posée, en une ou deux phrases cohérentes avec ton application. Aucune règle nouvelle.",an:"Réponse directe, cohérente avec l'application, éventuellement complétée d'un conseil pratique."}];
+const XCACHE={};
+function xNorm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/œ/g,'oe').replace(/[’'`´]/g,' ').replace(/[‑–—]/g,'-')
+ .replace(/\bart\.\s*/g,'article ').replace(/\b([lrd])\s*\.?\s*(\d{3})\s*-\s*(\d)/g,'$1$2-$3').replace(/(\d)[\s.  ](?=\d{3}\b)/g,'$1').replace(/\s+/g,' ')}
+function xEsc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function xFmt(n){return (Math.round(n*100)/100).toString().replace('.',',')}
+/* --- découpage du sujet et du corrigé existants --- */
+function xData(y){if(XCACHE[y])return XCACHE[y];const s=SUJ.find(x=>x.y==y),E=EXO[y];if(!s||!E)return null;
+ const chunks=s.corrige.split(/(?=<h3>)/).filter(c=>c.startsWith('<h3>')&&!/Rappel/.test(c.slice(0,80))).map(c=>c.replace(/<h2>[\s\S]*?<\/h2>/g,''));
+ const doc=new DOMParser().parseFromString(s.sujet,'text/html');const blocks=[...doc.body.children];
+ const bt=blocks.map(b=>xNorm(b.textContent));let start=blocks.findIndex(b=>/^\s*sujet\s*$/i.test(b.textContent));if(start<0)start=0;
+ const qb=E.qs.map(q=>{const f=xNorm(q.f);let i=bt.findIndex((t,j)=>j>start&&t.includes(f));return i});
+ const qs=E.qs.map((q,n)=>{const ch=chunks[n]||'';const body=ch.replace(/^<h3>[\s\S]*?<\/h3>/,'');
+  // énoncé utile : blocs entre la question précédente et celle-ci
+  let ctx='';const bi=qb[n];if(bi>=0){let from=n>0&&qb[n-1]>=0?qb[n-1]+1:start+1;if(n>0&&qb[n-1]===bi)from=XC_prevFrom;XC_prevFrom=from;
+   ctx=blocks.slice(from,bi).filter((b,k)=>!qb.includes(from+k)).map(b=>b.outerHTML).join('')}
+  // étapes du corrigé
+  const pieces=body.split(/(?=<p><strong>(?:Faits|Problème de droit|Règles de droit|Application(?: \(suite\))?)<\/strong><\/p>)|(?=<div class="box [mcp]">)/);
+  const parts={methode:'',faits:'',pb:'',regles:'',app:'',concl:'',piege:'',autre:''};
+  pieces.forEach(p=>{let k='autre';if(/^<div class="box m">/.test(p))k='methode';else if(/^<div class="box c">/.test(p))k='concl';else if(/^<div class="box p">/.test(p))k='piege';
+   else if(/^<p><strong>Faits/.test(p))k='faits';else if(/^<p><strong>Problème/.test(p))k='pb';else if(/^<p><strong>Règles/.test(p))k='regles';else if(/^<p><strong>Application/.test(p))k='app';
+   // un bloc « box » ne contient que la boîte : le reste éventuel repart dans la catégorie précédente
+   if(/^<div class="box/.test(p)){const e=p.indexOf('</div>')+6;parts[k]+=p.slice(0,e);const rest=p.slice(e);if(rest.trim())parts[k==='methode'?'autre':'autre']+=rest}else parts[k]+=p});
+  if(q.m&&parts.autre){parts.faits=parts.autre+parts.faits;parts.autre=''}
+  if(!ctx&&n>0&&E.qs[n-1].d===q.d)ctx=XC_prevCtx;XC_prevCtx=ctx;
+  return {...q,ctx,body,parts,pts:q.p}});
+ return XCACHE[y]={s,E,qs}}
+let XC_prevFrom=0,XC_prevCtx='';
+/* --- moteur d'évaluation --- */
+function xGrade(q,parts){const raw=Object.values(parts).join('\n'),t=xNorm(raw),words=(raw.match(/[A-Za-zÀ-ÿ0-9]+/g)||[]).length;
+ const sumW=q.c.reduce((a,c)=>a+c[1],0),share=q.m?.75:1;let earned=0;
+ const crit=q.c.map(c=>{const groups=c.slice(2).map(g=>[].concat(g).join('|'));let ok=0;groups.forEach(r=>{if(new RegExp(r).test(t))ok++});const f=ok/groups.length;earned+=c[1]*f;
+  return {t:c[0],f,val:q.p*share*c[1]/sumW}});
+ let meth=null,mScore=0;
+ if(q.m){const sep=parts.faits!==undefined;const has=k=>sep?xNorm(parts[k]).split(' ').filter(Boolean).length>=4:false;
+  meth=[
+   ['Faits qualifiés',sep?has('faits'):/en l espece|\bfaits\b|en l occurrence/.test(t)],
+   ['Problème de droit (question abstraite)',sep?/\?/.test(parts.pb||''):(/probleme de droit|question de droit/.test(t)||/\?/.test(raw))],
+   ['Règles avec articles cités',/\b[lrd]\d{3}-\d|article \d{3,4}|code (de commerce|civil|penal)|c\. ?com|cass/.test(xNorm(sep?parts.regles:raw))],
+   ["Application (« en l'espèce »)",sep?has('app'):/en l espece|en l occurrence|dans notre cas|ici,|dans le cas present/.test(t)],
+   ['Conclusion qui répond à la question',sep?has('concl'):/conclusion|par consequent|en conclusion|\bainsi\b|\bdonc\b/.test(t)]];
+  mScore=meth.filter(m=>m[1]).length/5}
+ let note=q.p*(share*earned/sumW+(q.m?.25*mScore:0));const warn=[];
+ q.x.forEach(x=>{const re=new RegExp(x[0],'g');let m,hit=false;while((m=re.exec(t))){const before=t.slice(Math.max(0,m.index-70),m.index),after=t.slice(m.index,m.index+m[0].length+25);
+  if(!/\b(ne|n|pas|non|plus|contrairement|sauf|ancien|anciens|anciennement|avant|confondre|different)\b/.test(before)&&!/\bn est pas\b|pas applicable|ne s applique pas/.test(after)){hit=true;break}}
+  if(hit){warn.push(x[1]);note-=q.p*x[2]}});
+ if(words<25){note=Math.min(note,q.p*.2);warn.unshift("Ta réponse est trop courte pour être évaluée sérieusement : une réponse de DCG développe la règle et l'applique aux faits.")}
+ note=Math.max(0,Math.min(q.p,Math.round(note*4)/4));
+ return {note,crit,meth,mScore,warn,words}}
+function xResult(q,r){const pct=r.note/q.p,col=pct>=.75?'var(--green)':pct>=.5?'#d97706':'var(--red)';
+ const got=r.crit.filter(c=>c.f>=1),part=r.crit.filter(c=>c.f>0&&c.f<1),miss=r.crit.filter(c=>c.f===0).sort((a,b)=>b.val-a.val);
+ const lost=[...part,...miss].map(c=>({...c,l:c.val*(1-c.f)}));const methLost=q.m?q.p*.25*(1-r.mScore):0;
+ return `<div class="xres"><div class="xnote"><div><span class="xbig" style="color:${col}">${xFmt(r.note)}</span><span class="mut"> / ${xFmt(q.p)} pts</span><div class="xbar"><i style="width:${pct*100}%;background:${col}"></i></div></div>
+ <p>${pct>=.85?'🏆 Excellente réponse : tu es au niveau d\'une très bonne copie.':pct>=.65?'👍 Bonne réponse : quelques éléments te séparent du maximum.':pct>=.4?'🛠️ Réponse incomplète : la base est là, mais des éléments notés manquent.':'📌 Réponse insuffisante : reprends la règle et la méthode avant de recommencer.'}</p></div>
+ ${r.warn.map(w=>`<div class="box p" style="margin:10px 0"><p>⚠️ ${xEsc(w)}</p></div>`).join('')}
+ ${got.length?`<h4>✅ Ce qui te rapporte des points</h4><ul class="xl ok">${got.map(c=>`<li>${xEsc(c.t)} <span class="xpt">+${xFmt(c.val)}</span></li>`).join('')}</ul>`:''}
+ ${lost.length?`<h4>🎯 Pour maximiser ta note, il fallait…</h4><ul class="xl ko">${lost.map(c=>`<li>${c.f>0?'<b>Compléter :</b> ':''}${xEsc(c.t)} <span class="xpt">≈ +${xFmt(c.l)} pt</span></li>`).join('')}</ul>`:''}
+ ${r.meth?`<h4>📐 Méthodologie du cas pratique <span class="mut">(≈ ${xFmt(q.p*.25)} pt)</span></h4><div class="xmeth">${r.meth.map(m=>`<span class="${m[1]?'on':''}">${m[1]?'✔':'✘'} ${m[0]}</span>`).join('')}</div>${methLost>0.01?`<p class="note">Il te manque environ ${xFmt(methLost)} pt de méthode : respecte les cinq étapes, dans l'ordre, même quand la réponse te paraît évidente.</p>`:''}`:''}
+ <p class="note xdisc">Note proposée par une correction automatique : elle repère les notions, articles et étapes attendus dans ta copie, d'après un barème indicatif par question. Elle ne juge pas la qualité du raisonnement : un mot-clé mal utilisé ne rapporte rien le jour de l'examen. Compare toujours avec le corrigé, et fais relire ta copie par ton professeur.</p></div>`}
+/* --- stockage --- */
+function xKey(y,id,p){return 'rep_'+y+'_'+id+'_'+p}
+function xSave(el){store.set(el.dataset.k,el.value)}
+function xBest(y,id,note){const b=store.get('exo_best',{}),k=y+'_'+id;if(b[k]===undefined||note>b[k]){b[k]=note;store.set('exo_best',b)}const l=store.get('exo_last',{});l[k]=note;store.set('exo_last',l)}
+function xEval(y,n,mode){const D=xData(y),q=D.qs[n];let parts;
+ if(mode==='pas'&&q.m){parts={};XPARTS.forEach(p=>parts[p.k]=store.get(xKey(y,q.id,p.k),''))}else parts={all:store.get(xKey(y,q.id,mode==='pas'?'pas':'all'),'')};
+ const r=xGrade(q,parts);xBest(y,q.id,r.note);const el=document.getElementById('xr_'+n);el.innerHTML=xResult(q,r);el.classList.add('show');el.scrollIntoView({behavior:'smooth',block:'start'})}
+function xToggle(id,btn){const el=document.getElementById(id);el.classList.toggle('show');if(btn&&btn.dataset.lab){btn.textContent=el.classList.contains('show')?btn.dataset.lab2:btn.dataset.lab}}
+function xOpenSujet(y){const D=xData(y);const m=document.getElementById('xmodal');m.querySelector('.xmbody').innerHTML=D.s.sujet;m.showModal()}
+/* --- vues --- */
+function xHead(D,q){return `<div class="xq"><div class="xqh"><span class="xn">${q.id}</span><div><div class="xmeta">${xEsc(D.E.dos[q.d][1])} · barème indicatif : <b>${xFmt(q.p)} pt${q.p>1?'s':''}</b> · ${q.m?'méthodologie du cas pratique exigée':'méthodologie non exigée'}</div><b>${xEsc(q.q)}</b></div></div>`}
+function xCtx(y,q,open){return q.ctx?`<details class="xctx" ${open?'open':''}><summary>📄 L'énoncé utile pour cette question</summary><div class="doc">${q.ctx}</div><button class="btn sm light" onclick="xOpenSujet(${y})">📎 Ouvrir le sujet complet et les documents</button></details>`:`<button class="btn sm light" onclick="xOpenSujet(${y})">📎 Ouvrir le sujet complet et les documents</button>`}
+function xQParQ(y){const D=xData(y);let cur=-1;
+ return `<div class="card" style="background:#eff6ff;border-color:#bfdbfe"><b>✍️ Comment t'entraîner ?</b> Rédige ta réponse dans le cadre, comme sur ta copie. Clique sur <b>Évaluer ma réponse</b> : le site te propose une note sur le barème indicatif de la question et te dit précisément ce qu'il fallait écrire pour gagner les points manquants. Ensuite seulement, ouvre le corrigé. Préfère le mode <a href="#/sujet/${y}/pas">👣 pas à pas</a> si tu débutes.</div>`+
+ D.qs.map((q,n)=>{const h=q.d!==cur?`<h2 class="mt">${xEsc(D.E.dos[q.d][1])} <span class="badge">${xFmt(D.E.dos[q.d][0])} points</span></h2>`:'';cur=q.d;
+  return h+xHead(D,q)+xCtx(y,q,false)+`<textarea class="xta" data-k="${xKey(y,q.id,'all')}" oninput="xSave(this)" placeholder="${q.m?'Faits – Problème de droit – Règles de droit – Application – Conclusion…':'Rédige ta réponse ici…'}">${xEsc(store.get(xKey(y,q.id,'all'),''))}</textarea>
+  <div class="row mt"><button class="btn sm light" onclick="xToggle('xm_${n}')">🧭 Méthode</button><button class="btn sm gold" onclick="xEval(${y},${n},'all')">📊 Évaluer ma réponse</button><button class="btn sm dark" onclick="xToggle('xc_${n}')">✅ Corrigé commenté</button></div>
+  <div class="xhid" id="xm_${n}">${q.parts.methode||'<p class="note">Méthodologie non exigée : réponds de façon structurée (une idée par paragraphe, règle puis illustration par les faits).</p>'}${q.parts.piege}</div>
+  <div class="xhid" id="xr_${n}"></div><div class="xhid xcor" id="xc_${n}">${q.body}</div></div>`}).join('')}
+function xPas(y,i){const D=xData(y),N=D.qs.length;i=Math.max(0,Math.min(N-1,+i||0));const q=D.qs[i];store.set('pas_'+y,i);
+ const nav=`<div class="row mt xnav"><button class="btn light" ${i===0?'disabled':''} onclick="location.hash='#/sujet/${y}/pas/${i-1}'">← Question précédente</button><button class="btn dark" ${i===N-1?'disabled':''} onclick="location.hash='#/sujet/${y}/pas/${i+1}'">Question suivante →</button></div>`;
+ const dots=`<div class="xdots">${D.qs.map((x,k)=>{const b=store.get('exo_best',{})[y+'_'+x.id];return `<a href="#/sujet/${y}/pas/${k}" class="${k===i?'on':''} ${b!==undefined?(b/x.p>=.65?'g':'o'):''}" title="Question ${x.id}">${x.id}</a>`}).join('')}</div>`;
+ let work;
+ if(q.m){work=XPARTS.map((p,k)=>`<div class="xstep"><div class="xsh"><span>${k+1}</span>${p.ic} ${p.t}</div><p class="xdo">👉 <b>À toi :</b> ${p.do}</p>
+  <textarea class="xta sm" data-k="${xKey(y,q.id,p.k)}" oninput="xSave(this)" placeholder="${p.t}…">${xEsc(store.get(xKey(y,q.id,p.k),''))}</textarea>
+  <button class="btn sm light" data-lab="👁️ Comparer avec la proposition annotée" data-lab2="🙈 Masquer la proposition" onclick="xToggle('xp_${k}',this)">👁️ Comparer avec la proposition annotée</button>
+  <div class="xhid xann" id="xp_${k}">${q.parts[p.k]||'<p class="note">Cette étape est traitée avec les autres dans le corrigé complet ci-dessous.</p>'}<div class="xnote2">✏️ <b>Annotation :</b> ${p.an}</div></div></div>`).join('')}
+ else work=`<div class="xstep"><div class="xsh"><span>1</span>✍️ Ta réponse</div><p class="xdo">👉 <b>À toi :</b> la méthodologie du cas pratique n'est pas exigée. Structure quand même ta réponse : une idée par paragraphe, la règle exacte avec son article, puis son illustration dans les faits ou les documents.</p>
+  <textarea class="xta" data-k="${xKey(y,q.id,'pas')}" oninput="xSave(this)" placeholder="Rédige ta réponse ici…">${xEsc(store.get(xKey(y,q.id,'pas'),''))}</textarea>
+  <button class="btn sm light" data-lab="👁️ Voir la proposition annotée" data-lab2="🙈 Masquer la proposition" onclick="xToggle('xp_0',this)">👁️ Voir la proposition annotée</button><div class="xhid xann" id="xp_0">${q.parts.autre||q.body}${q.parts.concl}<div class="xnote2">✏️ <b>Annotation :</b> la réponse est organisée en blocs titrés ; chaque élément surligné ✚ correspond à un point du barème.</div></div></div>`;
+ return `<div class="xprog"><i style="width:${(i+1)/N*100}%"></i></div><p class="mut">Question ${i+1} sur ${N}</p>${dots}${xHead(D,q)}${xCtx(y,q,true)}
+ ${q.parts.methode?`<div class="xstep"><div class="xsh"><span>0</span>🧭 Avant d'écrire : comment aborder la question ?</div><button class="btn sm light" data-lab="Afficher la méthode" data-lab2="Masquer la méthode" onclick="xToggle('xmeth',this)">Afficher la méthode</button><div class="xhid" id="xmeth">${q.parts.methode}</div></div>`:''}
+ ${work}
+ <div class="row mt"><button class="btn gold" onclick="xEval(${y},${i},'pas')">📊 Évaluer ma réponse et proposer une note</button><button class="btn light" onclick="xToggle('xc_${i}')">✅ Corrigé complet de la question</button></div>
+ <div class="xhid" id="xr_${i}"></div><div class="xhid xcor" id="xc_${i}">${q.body}</div></div>${nav}
+ <div class="row mt"><a class="btn sm light" href="#/sujet/${y}/bilan">📈 Voir mon bilan sur ce sujet</a></div>`}
+function xBilan(y){const D=xData(y),b=store.get('exo_best',{}),l=store.get('exo_last',{});let tot=0,done=0,max=0;
+ const rows=D.qs.map((q,n)=>{const v=b[y+'_'+q.id];max+=q.p;if(v!==undefined){tot+=v;done++}return `<tr><td><a href="#/sujet/${y}/pas/${n}">${q.id}</a></td><td>${xEsc(q.q)}</td><td style="white-space:nowrap">${v===undefined?'<span class="mut">à faire</span>':`<b>${xFmt(v)}</b> / ${xFmt(q.p)}`}</td></tr>`}).join('');
+ const sur20=done?tot/D.qs.filter(q=>b[y+'_'+q.id]!==undefined).reduce((a,q)=>a+q.p,0)*20:0;
+ return `<div class="card"><h3>📈 Mon bilan — session ${y}</h3><p>${done} question${done>1?'s':''} évaluée${done>1?'s':''} sur ${D.qs.length}. ${done?`Moyenne sur les questions traitées : <b style="font-size:22px">${xFmt(Math.round(sur20*4)/4)} / 20</b>.`:''} ${done===D.qs.length?`Note globale proposée sur le sujet : <b>${xFmt(tot)} / ${xFmt(max)}</b>${max!==20?` (soit ${xFmt(Math.round(tot/max*80)/4)} / 20)`:''}.`:''}</p>
+ <div class="tw"><table><thead><tr><th>Question</th><th>Énoncé</th><th>Meilleure note</th></tr></thead><tbody>${rows}</tbody></table></div>
+ <p class="note">Les notes sont des propositions automatiques fondées sur un barème indicatif ; elles servent à repérer tes points faibles, pas à remplacer la correction de ton professeur. Elles sont enregistrées sur cet appareil uniquement.</p>
+ <div class="row mt"><a class="btn dark" href="#/sujet/${y}/pas/${store.get('pas_'+y,0)}">👣 Reprendre le pas à pas</a><button class="btn light" onclick="xReset(${y})">🗑️ Effacer mes réponses et notes de ce sujet</button></div></div>`}
+function xReset(y){if(!confirm('Effacer tes réponses et tes notes pour la session '+y+' ?'))return;Object.keys(localStorage).filter(k=>k.startsWith('dcgue2_rep_'+y+'_')).forEach(k=>localStorage.removeItem(k));
+ ['exo_best','exo_last'].forEach(n=>{const o=store.get(n,{});Object.keys(o).filter(k=>k.startsWith(y+'_')).forEach(k=>delete o[k]);store.set(n,o)});route()}
+
 /* ================= SUJETS ================= */
-function vSujets(){return banner('studying','Sujets corrigés','📝 Les sujets officiels et leurs corrigés','Trois sessions récentes du DCG UE 2, avec un corrigé commenté : méthode, pièges à éviter et mots-clés surlignés qui rapportent des points.')+
-`<div class="wrap fade"><div class="card mt" style="background:#fff7ed;border-color:#fed7aa"><b>⚠️ Avant de lire un corrigé</b> : traite d'abord le sujet <b>en 3 heures, sans document</b>, comme le jour de l'examen. Puis compare ta copie au corrigé, question par question. C'est la méthode la plus efficace. Ces sujets portent sur l'ancien programme (UE 2 « Droit des sociétés et des groupements d'affaires ») : l'essentiel reste au programme 2027.</div>
-<div class="grid g3 mt">${SUJ.map(s=>`<a class="card hov" href="#/sujet/${s.y}" style="padding:0;overflow:hidden"><div class="ph" style="height:150px">${img(s.img,700,300)}<span style="position:absolute;z-index:2;left:18px;bottom:12px;font-family:Fraunces,serif;font-size:44px;font-weight:800;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)">${s.y}</span></div><div style="padding:18px 20px"><h3 style="font-size:20px">${s.titre}</h3>${s.dossiers.map(d=>`<p class="note" style="margin:.3em 0">• ${d}</p>`).join('')}<span class="btn sm dark mt" style="margin-top:12px">Ouvrir le sujet et le corrigé →</span></div></a>`).join('')}</div>
+function vSujets(){return banner('studying','Sujets corrigés','📝 Les sujets officiels et leurs corrigés','Trois sessions récentes du DCG UE 2 à traiter question par question ou pas à pas, avec une note proposée pour chacune de tes réponses et un corrigé commenté et annoté.')+
+`<div class="wrap fade"><div class="card mt" style="background:#eff6ff;border-color:#bfdbfe"><b>👣 Nouveau : le mode pas à pas</b><br>Chaque question se traite en cinq étapes (faits, problème de droit, règles, application, conclusion). Pour chacune : ce que tu dois faire, ta réponse, puis la proposition annotée. À la fin, le site <b>évalue ta réponse, te propose une note</b> sur le barème indicatif de la question et te dit précisément ce qu'il fallait écrire pour obtenir le maximum. Ton bilan par sujet est enregistré sur ton appareil.</div><div class="card mt" style="background:#fff7ed;border-color:#fed7aa"><b>⚠️ Avant de lire un corrigé</b> : traite d'abord le sujet <b>en 3 heures, sans document</b>, comme le jour de l'examen. Puis compare ta copie au corrigé, question par question. C'est la méthode la plus efficace. Ces sujets portent sur l'ancien programme (UE 2 « Droit des sociétés et des groupements d'affaires ») : l'essentiel reste au programme 2027.</div>
+<div class="grid g3 mt">${SUJ.map(s=>`<a class="card hov" href="#/sujet/${s.y}" style="padding:0;overflow:hidden"><div class="ph" style="height:150px">${img(s.img,700,300)}<span style="position:absolute;z-index:2;left:18px;bottom:12px;font-family:Fraunces,serif;font-size:44px;font-weight:800;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)">${s.y}</span></div><div style="padding:18px 20px"><h3 style="font-size:20px">${s.titre}</h3>${s.dossiers.map(d=>`<p class="note" style="margin:.3em 0">• ${d}</p>`).join('')}<span class="btn sm dark mt" style="margin-top:12px">S'entraîner sur ce sujet →</span></div></a>`).join('')}</div>
 <div class="card mt"><h3>📌 Ce que tu dois savoir sur l'épreuve</h3><p>Épreuve écrite de <b>3 heures</b>, <b>coefficient 1</b>, sans document ni calculatrice. Elle porte sur une ou plusieurs situations pratiques, le commentaire de documents et/ou des questions. La méthodologie du cas pratique est exigée sauf mention contraire. Les dates de la session 2027 sont publiées par le ministère de l'Enseignement supérieur : vérifie-les auprès de ton centre.</p></div></div>`}
-function vSujet(y,tab){const s=SUJ.find(x=>x.y==y);if(!s)return vSujets();tab=tab||'sujet';
-return banner(s.img,`<a href="#/sujets">Sujets corrigés</a> › Session ${s.y}`,`📝 DCG UE 2 — Session ${s.y}`,s.titre)+
-`<div class="wrap fade"><div class="tabs noprint"><button class="${tab==='sujet'?'on':''}" onclick="location.hash='#/sujet/${y}/sujet'">📄 Le sujet</button><button class="${tab==='corrige'?'on':''}" onclick="location.hash='#/sujet/${y}/corrige'">✅ Le corrigé commenté</button><button onclick="print()">🖨️ Imprimer</button></div>
-${tab==='corrige'?`<div class="card noprint" style="margin-bottom:16px;background:#f0fdf4;border-color:#bbf7d0">Repères : <span class="badge">encadré bleu = méthode</span> <span class="badge red">encadré orange = piège</span> <span class="badge ok">encadré vert = conclusion</span> <mark style="background:#fde68a;padding:0 4px">surligné = mot-clé qui rapporte des points</mark></div>`:''}
+function vSujet(y,tab,n){const s=SUJ.find(x=>x.y==y);if(!s)return vSujets();tab=tab||'sujet';
+const T=(k,l)=>`<button class="${tab===k?'on':''}" onclick="location.hash='#/sujet/${y}/${k}${k==='pas'?'/'+store.get('pas_'+y,0):''}'">${l}</button>`;
+let body;
+if(tab==='qpq')body=xQParQ(y);else if(tab==='pas')body=xPas(y,n===undefined?store.get('pas_'+y,0):n);else if(tab==='bilan')body=xBilan(y);
+else body=`${tab==='corrige'?`<div class="card noprint" style="margin-bottom:16px;background:#f0fdf4;border-color:#bbf7d0">Repères : <span class="badge">encadré bleu = méthode</span> <span class="badge red">encadré orange = piège</span> <span class="badge ok">encadré vert = conclusion</span> <mark style="background:#fde68a;padding:0 4px">surligné = mot-clé qui rapporte des points</mark></div>`:''}
 <div class="doc">${tab==='corrige'?s.corrige:s.sujet}</div>
-<div class="row mt noprint">${tab==='sujet'?`<a class="btn gold" href="#/sujet/${y}/corrige">Voir le corrigé commenté →</a>`:`<a class="btn light" href="#/sujet/${y}/sujet">← Revenir au sujet</a>`}<a class="btn light" href="#/sujets">Tous les sujets</a></div></div>`}
+<div class="row mt noprint">${tab==='sujet'?`<a class="btn gold" href="#/sujet/${y}/pas/0">👣 Traiter le sujet pas à pas →</a><a class="btn light" href="#/sujet/${y}/qpq">✍️ Question par question</a>`:`<a class="btn light" href="#/sujet/${y}/sujet">← Revenir au sujet</a>`}<a class="btn light" href="#/sujets">Tous les sujets</a></div>`;
+return banner(s.img,`<a href="#/sujets">Sujets corrigés</a> › Session ${s.y}`,`📝 DCG UE 2 — Session ${s.y}`,s.titre)+
+`<div class="wrap fade"><div class="tabs noprint">${T('sujet','📄 Le sujet')}${T('pas','👣 Pas à pas')}${T('qpq','✍️ Question par question')}${T('corrige','✅ Le corrigé commenté')}${T('bilan','📈 Mon bilan')}<button onclick="print()">🖨️ Imprimer</button></div>${body}</div>`}
 
 /* ================= QUIZ ================= */
 let QZ=null;
@@ -413,16 +833,17 @@ box.innerHTML=`<div class="quiz mt fade"><div class="qcard"><div class="center">
 const q=T[OR.i];box.innerHTML=`<div class="quiz mt fade"><div class="qhead"><b>🧪 Test d'orientation</b><span class="badge gold">${OR.i+1} / ${T.length}</span></div><div class="prog" style="margin-bottom:16px"><i style="width:${OR.i/T.length*100}%"></i></div><div class="qcard"><h3>${q.q}</h3>${shuffle(q.o).map(o=>`<button class="opt" onclick="OR.s['${o[1]}']+=1;OR.i++;orQ();scrollTo({top:0})">${o[0]}</button>`).join('')}</div></div>`}
 
 /* ================= ROUTER ================= */
-function route(){const h=location.hash.replace(/^#\/?/,'');const [a,b,c]=h.split('/');let html;
+function route(){const h=location.hash.replace(/^#\/?/,'');const [a,b,c,d]=h.split('/');let html;
 if(a&&!['programme','chapitre','arrets','institutions','methode','sujets','sujet','quiz','plan','metiers','orientation'].includes(a)){const el=document.getElementById(h);if(el){el.scrollIntoView({behavior:'smooth'});return}}
 document.querySelectorAll('nav.main a').forEach(x=>x.classList.toggle('on',x.dataset.k===a||(a==='chapitre'&&x.dataset.k==='programme')||(a==='sujet'&&x.dataset.k==='sujets')));
 $('nav.main').classList.remove('open');
-switch(a){case'programme':html=vProgramme();break;case'chapitre':html=vChapitre(b);break;case'arrets':html=vArrets();break;case'institutions':html=vInstitutions();break;case'methode':html=vMethode();break;case'sujets':html=vSujets();break;case'sujet':html=vSujet(b,c);break;case'quiz':html=b?startQuiz(b):vQuizHome();break;case'plan':html=vPlan();break;case'metiers':html=vMetiers();break;case'orientation':html=vOrientation();break;default:html=vHome()}
+switch(a){case'programme':html=vProgramme();break;case'chapitre':html=vChapitre(b);break;case'arrets':html=vArrets();break;case'institutions':html=vInstitutions();break;case'methode':html=vMethode();break;case'sujets':html=vSujets();break;case'sujet':html=vSujet(b,c,d);break;case'quiz':html=b?startQuiz(b):vQuizHome();break;case'plan':html=vPlan();break;case'metiers':html=vMetiers();break;case'orientation':html=vOrientation();break;default:html=vHome()}
 app.innerHTML=html;if(a==='orientation'){OR=null;orQ()}scrollTo({top:0});document.title=(a?(document.querySelector('.banner h1')?.textContent.replace(/^\W+/,'')+' | '):'')+'Droit des affaires DCG – EXXECC – Bensaad'}
 addEventListener('hashchange',route);addEventListener('scroll',()=>{$('.toTop').style.display=scrollY>600?'block':'none'});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){const h=a.getAttribute('href');if(h.length>1&&!h.startsWith('#/')){e.preventDefault();const el=document.getElementById(h.slice(1));if(el)el.scrollIntoView({behavior:'smooth'})}}});
 route();
 </script>
+<dialog id="xmodal"><div class="xmtop"><b>📄 Sujet complet et documents</b><button class="btn sm light" onclick="this.closest('dialog').close()">Fermer ✕</button></div><div class="xmbody"></div></dialog>
 </body>
 </html>
 
