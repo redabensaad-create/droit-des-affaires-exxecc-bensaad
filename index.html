@@ -18,6 +18,19 @@ body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-ser
 h1,h2,h3,h4{font-family:Fraunces,Georgia,serif;line-height:1.2;margin:0 0 .5em}
 a{color:var(--blue)}img{max-width:100%}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* countdown */
+.cdbar{background:linear-gradient(90deg,var(--gold),#e9b949);color:#14213d;font-size:13.5px;font-weight:600}
+.cdbar .wrap{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:6px 20px;text-align:center}
+.cdbar b{font-variant-numeric:tabular-nums}
+.cdbar .j{background:#14213d;color:#f2c766;border-radius:999px;padding:2px 10px;font-weight:800}
+.cdbox{margin-top:34px;max-width:760px;background:rgba(255,255,255,.07);border:1px solid rgba(242,199,102,.45);border-radius:18px;padding:18px 20px}
+.cdbox .t{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#f2c766}
+.cdbox .d{color:#dbe1ef;font-size:15px;margin-top:2px}
+.cdtiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.cdtiles div{background:rgba(20,33,61,.6);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:12px 6px;text-align:center}
+.cdtiles b{display:block;font-size:clamp(28px,4.4vw,46px);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.cdtiles span{display:block;font-size:12px;color:#cbd2e4;margin-top:6px;text-transform:uppercase;letter-spacing:.06em}
+@media print{.cdbar{display:none}}
 /* header */
 header.top{position:sticky;top:0;z-index:50;background:rgba(20,33,61,.96);backdrop-filter:blur(8px);color:#fff}
 .top .wrap{display:flex;align-items:center;gap:16px;height:64px}
@@ -243,6 +256,7 @@ dialog#xmodal{border:0;border-radius:18px;padding:0;width:min(900px,94vw);max-he
   <a href="#/orientation" data-k="orientation">🧪 Orientation</a>
  </nav>
 </div></header>
+<div class="cdbar"><div class="wrap">⏳ Épreuve UE 2 Droit des affaires · mardi 25 mai 2027, 9 h 30 <span class="j" data-cd="j">J-…</span><span data-cd="txt"></span></div></div>
 <main id="app"></main>
 <footer><div class="wrap">
  <div class="grid g3">
@@ -263,7 +277,16 @@ const partOf=n=>P.parts.find(p=>p.n===n);
 const allQ=()=>CH.flatMap(c=>c.quiz.map(q=>({q,c})));
 function resetAll(){if(confirm('Effacer tous tes scores et tes cases cochées sur cet appareil ?')){Object.keys(localStorage).filter(k=>k.startsWith('dcgue2_')).forEach(k=>localStorage.removeItem(k));route()}}
 function progress(){const sc=store.get('scores',{}),rd=store.get('read',{});const q=CH.filter(c=>(sc[c.id]||0)>=70).length,r=CH.filter(c=>rd[c.id]).length;return{q,r,pct:Math.round((q+r)/(CH.length*2)*100)}}
-function daysLeft(){const d=Math.ceil((new Date('2027-05-01')-new Date())/864e5);return d>0?d:0}
+const EXAM=new Date('2027-05-25T09:30:00+02:00'),EXAM_END=new Date('2027-05-25T12:30:00+02:00');
+function daysLeft(){const d=Math.ceil((EXAM-new Date())/864e5);return d>0?d:0}
+function cdParts(){const ms=Math.max(0,EXAM-new Date());const s=Math.floor(ms/1000);return{ms,d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60}}
+const p2=n=>String(n).padStart(2,'0');
+function cdTick(){const now=new Date(),c=cdParts();let j,txt;
+ if(now>=EXAM_END){j='Terminé';txt=' · l\'épreuve a eu lieu. Bravo pour tout ce travail !'}
+ else if(now>=EXAM){j='Jour J';txt=' · l\'épreuve est en cours (fin à 12 h 30). Bon courage !'}
+ else{j=c.ms<864e5?'Jour J':'J-'+Math.ceil(c.ms/864e5);txt=` · ${c.d} j ${p2(c.h)} h ${p2(c.m)} min ${p2(c.s)} s`}
+ document.querySelectorAll('[data-cd]').forEach(e=>{const k=e.dataset.cd;e.textContent=k==='j'?j:k==='txt'?txt:k==='d'?c.d:k==='h'?p2(c.h):k==='m'?p2(c.m):k==='s'?p2(c.s):e.textContent})}
+setInterval(cdTick,1000);
 function banner(k,crumb,title,sub){return `<div class="banner">${img(k,1600,500)}<div class="wrap"><div class="crumbs"><a href="#/">Accueil</a> › ${crumb}</div><h1>${title}</h1>${sub?`<p>${sub}</p>`:''}</div></div>`}
 
 /* ================= HOME ================= */
@@ -273,7 +296,9 @@ return `<div class="hero"><div class="bgimg" style="background-image:url(https:/
 <h1 class="mt">Réussir l'épreuve de <em>droit des affaires</em> et des groupements de sociétés</h1>
 <p class="lead">Des fiches claires pour chaque chapitre, des arrêts racontés comme des histoires, les sujets officiels avec des corrigés commentés, des quiz pour t'entraîner et un plan de révision adapté à l'alternance.</p>
 <div class="row mt"><a class="btn gold" href="#/programme">📚 Commencer les fiches</a><a class="btn ghost" href="#/quiz">🎯 Me tester</a><a class="btn ghost" href="#/sujets">📝 Sujets corrigés</a></div>
-<div class="stats"><div><b>${CH.length}</b><span>chapitres en fiches</span></div><div><b>${nbA}</b><span>arrêts décryptés</span></div><div><b>${nbQ}</b><span>questions de quiz</span></div><div><b>J-${daysLeft()}</b><span>avant mai 2027</span></div></div>
+<div class="stats"><div><b>${CH.length}</b><span>chapitres en fiches</span></div><div><b>${nbA}</b><span>arrêts décryptés</span></div><div><b>${nbQ}</b><span>questions de quiz</span></div><div><b>J-${daysLeft()}</b><span>avant l'épreuve</span></div></div>
+<div class="cdbox"><div class="t">⏳ Compte à rebours avant l'épreuve</div><div class="d">UE 2 Droit des affaires · <b style="color:#fff">mardi 25 mai 2027, de 9 h 30 à 12 h 30</b> (heure de Paris) · calendrier officiel publié au BOESR n° 47</div>
+<div class="cdtiles"><div><b data-cd="d">–</b><span>jours</span></div><div><b data-cd="h">–</b><span>heures</span></div><div><b data-cd="m">–</b><span>minutes</span></div><div><b data-cd="s">–</b><span>secondes</span></div></div></div>
 </div></div>
 <section class="blk"><div class="wrap">
 <div class="author"><div class="av">RB</div><div><div class="eyebrow">Le mot de l'auteur</div>
@@ -838,7 +863,7 @@ if(a&&!['programme','chapitre','arrets','institutions','methode','sujets','sujet
 document.querySelectorAll('nav.main a').forEach(x=>x.classList.toggle('on',x.dataset.k===a||(a==='chapitre'&&x.dataset.k==='programme')||(a==='sujet'&&x.dataset.k==='sujets')));
 $('nav.main').classList.remove('open');
 switch(a){case'programme':html=vProgramme();break;case'chapitre':html=vChapitre(b);break;case'arrets':html=vArrets();break;case'institutions':html=vInstitutions();break;case'methode':html=vMethode();break;case'sujets':html=vSujets();break;case'sujet':html=vSujet(b,c,d);break;case'quiz':html=b?startQuiz(b):vQuizHome();break;case'plan':html=vPlan();break;case'metiers':html=vMetiers();break;case'orientation':html=vOrientation();break;default:html=vHome()}
-app.innerHTML=html;if(a==='orientation'){OR=null;orQ()}scrollTo({top:0});document.title=(a?(document.querySelector('.banner h1')?.textContent.replace(/^\W+/,'')+' | '):'')+'Droit des affaires DCG – EXXECC – Bensaad'}
+app.innerHTML=html;cdTick();if(a==='orientation'){OR=null;orQ()}scrollTo({top:0});document.title=(a?(document.querySelector('.banner h1')?.textContent.replace(/^\W+/,'')+' | '):'')+'Droit des affaires DCG – EXXECC – Bensaad'}
 addEventListener('hashchange',route);addEventListener('scroll',()=>{$('.toTop').style.display=scrollY>600?'block':'none'});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){const h=a.getAttribute('href');if(h.length>1&&!h.startsWith('#/')){e.preventDefault();const el=document.getElementById(h.slice(1));if(el)el.scrollIntoView({behavior:'smooth'})}}});
 route();
