@@ -395,7 +395,7 @@ function setupAct(id,a){const sec=document.getElementById('act'+a.n),zone=sec.qu
  actFoot(id,a);actCorr(id,a)}
 function actStats(id,a){const sec=document.getElementById('act'+a.n),tas=[...sec.querySelectorAll('.actb textarea.cta')];const f=tas.filter(t=>t.value.trim().length>=2).length;return {tas,f,n:tas.length}}
 function actFoot(id,a){const el=document.getElementById('af'+a.n),st=document.getElementById('ast'+a.n);if(!el)return;const s=actStats(id,a),done=actDone(id,a.n),need=Math.max(1,Math.ceil(s.n*.75));
- st.textContent=done?'✅ Terminée · corrigé disponible':`${s.f}/${s.n} case${s.n>1?'s':''} complétée${s.f>1?'s':''}`;
+ st.textContent=done?'✅ Terminée · corrigé disponible':`${s.f}/${s.n} case${s.n>1?'s':''} remplie${s.n>1?'s':''}`;
  if(done){el.innerHTML=`<div class="pg"><b>✅ Activité terminée</b> <span class="note">le ${new Date(cDone()[id][a.n].at).toLocaleDateString('fr-FR')} · tes réponses sont figées pour la trace écrite</span></div><button class="btn sm light" onclick="actRedo('${id}',${a.n})">🔁 Refaire l'activité</button>`;return}
  el.innerHTML=`<div class="pg"><span class="note">${s.f>=need?'Tu peux terminer l\'activité pour découvrir le corrigé.':`Complète encore ${need-s.f} case${need-s.f>1?'s':''} pour débloquer le corrigé.`}</span><div class="xprog"><i style="width:${s.n?s.f/s.n*100:0}%"></i></div></div><button class="btn sm light" onclick="openHL()">🖍 Mes surlignages</button><button class="btn sm ${s.f>=need?'gold':'light'}" onclick="actFinish('${id}',${a.n})">${s.f>=need?'✅ Terminer et voir le corrigé':'🔒 Corrigé verrouillé'}</button>`}
 function actFinish(id,n){const d=CRS[id],a=d.blocks.find(b=>b.k==='a'&&b.n===n),s=actStats(id,a),need=Math.max(1,Math.ceil(s.n*.75));
